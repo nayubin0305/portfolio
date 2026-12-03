@@ -3,10 +3,8 @@ body{overflow-x: hidden;}
 body::-webkit-scrollbar{width: 0;}
 
 .section{
-    /* 나중에 너비 100%랑 높이 100vh로 수정할 것*/
     width: 100%;
     height: 100vh; 
-    /* border: 10px solid red; */
     box-sizing: border-box;
     overflow-x: hidden;
 }
@@ -52,18 +50,13 @@ body::-webkit-scrollbar{width: 0;}
 
 
 .section .text{margin-bottom: 30px;}
-.section .icon-group{
-    display: grid; gap: 10px;
-    grid-template-columns: repeat(7,1fr);
-    padding-top: 10px;
-}
-.section .icon{width: 28px;}
-
+.section .icon-group{display: flex; flex-wrap: wrap; gap: 10px; padding-top: 10px;}
+.section .icon{width: 28px; flex: none;}
 
 canvas.wave{
     opacity: 0.5;
-margin:0;
-padding:0;
+    margin:0;
+    padding:0;
 }
 
 section.intro{
@@ -90,7 +83,7 @@ section.intro{
     width: 100%;   
 }
 .intro .text-group{
-    position: absolute; top: 20%; left: 50%;
+    position: absolute; top: 18%; left: 50%;
     transform: translateX(-50%);
     text-align: center;
     z-index: 10;
@@ -204,6 +197,243 @@ section.intro{
     color: #fff; font-weight: 700;
 }
 
+/* 2026-10-23 ABOUT */
+section.about{
+    width: 100%;
+    height: 1000px;
+    background: #273474;
+    color: #fff;
+    padding: 90px 0 200px; 
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.about-inner{
+    width: 90%; 
+    max-width: 1200px; 
+    margin: 0 auto;
+    z-index: 2;
+}
+.about-title{text-align: center; margin-bottom: 30px;}
+.about-grid{display: flex; flex-wrap: wrap; gap: 30px 40px;}
+.about-box{width: calc((100% - 80px) / 3);}
+.about-box.career{width: 100%;}
+.about-box h4{margin-bottom: 15px;}
+.about-wave{
+    position: absolute; left: 0; bottom: -1px;
+    width: 100%; height: 150px;
+    overflow: hidden;
+    z-index: 1;
+}
+.about-wave svg{
+    position: absolute; left: 0; bottom: 0;
+    width: 200%; height: 100%;
+    animation: aboutWave 12s linear infinite;
+}
+@keyframes aboutWave{
+    0%{transform: translateX(0);}
+    100%{transform: translateX(-50%);}
+}
+
+/* 스킬 */
+.skill-list dt{font-weight: 700; margin-top: 12px;}
+.skill-list dt:first-child{margin-top: 0;}
+.skill-list dd{font-size: 14px; line-height: 22px;}
+.skill-more{
+    cursor: pointer;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    padding: 0;
+    outline: none;
+    overflow: hidden;
+    color: #fff;
+    transition: color 0.3s 0.1s ease-out;
+    text-align: center;
+    line-height: 28px;
+    margin-top: 10px;
+}
+.skill-more::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    content: "";
+    border-radius: 50%;
+    display: block;
+    width: 100%;
+    height: 20em;
+    line-height: 20em;
+    text-align: center;
+    transition: box-shadow 0.5s ease-out;
+    z-index: -1;
+}
+.skill-more:hover {
+    color: #273474; font-weight: 700;
+}
+.skill-more:hover::before{box-shadow: inset 0 0 0 10em #fff;}
+
+/* 자격증 */
+.license-list li{
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    font-size: 14px; line-height: 22px; 
+    padding: 6px 0;
+    border-top: 1px solid rgba(255,255,255,.3);
+}
+.license-list .l-name{font-weight: 700;}
+.license-list .l-org{
+    grid-column: 1 / -1;
+    font-size: 12px; opacity: .7;
+}
+@media(max-width:900px){
+    .license-list li{grid-template-columns: 1fr; gap: 2px;}
+}
+
+/* 경력 박스 */
+.about-box.career{grid-column: 1 / -1;}
+.career-company{font-weight: 700; margin-bottom: 4px;}
+.career-company.freelance{margin-top: 15px;}
+.career-summary{font-size: 13px; opacity: .8; margin-bottom: 16px;}
+.career-list li{
+    display: grid; grid-template-columns: 1.3fr 1.2fr 1.8fr; gap: 10px;
+    font-size: 14px; line-height: 22px; padding: 8px 0;
+    border-top: 1px solid rgba(255,255,255,.3);
+}
+.career-note{font-size: 12px; opacity: .7; margin-top: 14px;}
+.career-more{
+    cursor: pointer;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    padding: 0;
+    outline: none;
+    overflow: hidden;
+    color: #fff;
+    transition: color 0.3s 0.1s ease-out;
+    text-align: center;
+    line-height: 28px;
+    padding: 0 10px;
+    margin-top: 10px;
+    background: transparent;
+}
+.career-more::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    content: "";
+    border-radius: 50%;
+    display: block;
+    width: 100%;
+    height: 20em;
+    line-height: 20em;
+    text-align: center;
+    transition: box-shadow 0.5s ease-out;
+    z-index: -1;
+}
+.career-more:hover {
+    color: #273474; font-weight: 700;
+}
+.career-more:hover::before{box-shadow: inset 0 0 0 10em #fff;}
+
+/* 경력 모달 */
+.career-pop{
+    position: fixed; inset: 0; z-index: 300; 
+    visibility: hidden; pointer-events: none; 
+    transition: visibility 0s .3s; 
+}
+.career-pop.open{
+    visibility: visible; pointer-events: auto;
+    transition-delay: 0s;
+}
+.career-pop .cp-bg{
+    position: absolute; inset: 0; 
+    cursor: pointer;
+    background: rgba(0,0,0,0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    transition: all 0.3s;
+}
+.career-pop.open .cp-bg{
+    background: rgba(0,0,0,.5);            
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.career-pop .cp-cont{
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 90%; max-width: 900px;
+    background: #fff; color: #222; border-radius: 10px;
+    padding: 40px; box-sizing: border-box;
+    opacity: 0;
+    transform: translate(-50%,-48%);
+    transition: opacity .3s, transform .3s;
+}
+.career-pop.open .cp-cont{
+    opacity: 1;
+    transform: translate(-50%,-50%);
+}
+.career-pop .cp-cont::-webkit-scrollbar{
+    width: 0;
+}
+.career-pop h4 span{font-size: 14px; font-family: 'SUIT-Regular'; color: #888; margin-left: 8px;}
+.career-pop .cp-sub{color: #666; margin: 6px 0 20px;}
+.career-pop .cp-list{
+    max-height: 60vh;
+    overflow-y: auto; 
+    overscroll-behavior: contain;
+    padding-right: 10px;
+}
+.career-pop .cp-list li{
+    display: grid; grid-template-columns: 1.3fr 1.2fr .9fr 2fr; gap: 10px;
+    padding: 10px 0; border-top: 1px solid #eee; font-size: 14px; line-height: 22px;
+}
+.career-pop .cp-list .c-name{font-weight: 700; color: #273474;}
+.career-pop .cp-close{
+    position: absolute; top: 14px; right: 14px;
+    width: 32px; height: 32px; border: 1px solid #eee; border-radius: 50%;
+    background: #fff; cursor: pointer;
+    z-index: 1;
+}
+html.modal-open{overflow: hidden !important;}
+
+@media(max-width:900px){
+    .career-list li, .cp-list li{grid-template-columns: 1fr; gap: 2px;}
+}
+
+/* ABOUT 효과 */
+.about-box{
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .8s, transform .8s;
+}
+.about.show .about-box{opacity: 1; transform: translateY(0);}
+.about.show .about-box:nth-child(1){transition-delay: .1s;}
+.about.show .about-box:nth-child(2){transition-delay: .3s;}
+.about.show .about-box:nth-child(3){transition-delay: .5s;}
+.about.show .about-box:nth-child(4){transition-delay: .7s;}
+.about-bubbles{
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden; pointer-events: none;
+}
+.about-bubbles span{
+    position: absolute; bottom: -40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.08);
+    animation: bubble linear infinite;
+}
+@keyframes bubble{
+    0%{transform: translate(0,0); opacity: 0;}
+    10%{opacity: 1;}
+    90%{opacity: .6;}
+    100%{transform: translate(20px,-1050px); opacity: 0;}
+}
+.about-wave.back svg{
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
 .section.po1 .text-box .text6 a,
 .section.po1 .text-box .text7 a{border-color: #322826; color: #322826;}
 .section.po1 .text-box .text6 a:hover::before,
@@ -218,7 +448,6 @@ section.intro{
 .section.po3 .text-box .text7 a{border-color: #023059; color: #023059;}
 .section.po3 .text-box .text6 a:hover::before,
 .section.po3 .text-box .text7 a:hover::before{box-shadow: inset 0 0 0 10em #023059;}
-
 
 .section.po4 .text-box .text6 a,
 .section.po4 .text-box .text7 a{border-color: #ffc1c1; color: #ffc1c1;}
@@ -437,13 +666,12 @@ section.intro{
 .pop button{
     outline: none;
     font-size: 12px;
-    position: absolute; top: 0; right: -80px;
-    width: 80px; line-height: 30px;
+    position: absolute; top: 20px; right: 20px;
+    width: 32px; line-height: 30px;
     cursor: pointer;
-    border-radius: 0 10px 10px 0;
+    border-radius: 50%;
     background-color: white;
     border: 1px solid #eeeeee;
-    padding: 5px 0;
     box-sizing: border-box;
     white-space: nowrap;
 }
@@ -459,12 +687,248 @@ section.intro{
 .cursor img{
     transition: opacity 0.3s;
 }
-.cursor.ovrt img{
+.cursor.over img{
     opacity: 0.3;
 }
 
+/* 2026-10-26 디자인 섹션 */
+.tab-panel{
+    height: 0; overflow: hidden; visibility: hidden;
+    margin-top: 0; margin-bottom: 0;
+}
+.tab-panel.on{
+    height: auto; overflow: visible; visibility: visible;
+    margin-bottom: 100px;
+}
+.tab-panel .de-title{display: none;} /* 탭 이름과 중복되어 숨김 */
+.de-tabs{display: flex; justify-content: center; gap: 40px; margin: 50px 0 60px;}
+.de-tabs button{
+    border: 0; background: none; font: inherit; font-size: 18px;
+    padding: 8px 0; color: #999; cursor: pointer; transition: color .3s;
+    text-transform: capitalize;
+}
+.de-tabs button::after{
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 100%; height: 2px; background: #273474;
+    transform: scaleX(0); transition: transform .4s;
+}
+.de-tabs button:hover,
+.de-tabs button.on{color: #111;}
+.de-tabs button:hover::after,
+.de-tabs button.on::after{transform: scaleX(1);}
+.de-tabs button:focus-visible{outline: 2px solid #273474; outline-offset: 4px;}
+
+.de.design03{
+    width: 100%;
+    max-width: none;
+}
+.de.design03 .de-title{
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.mySwiper3 .swiper-wrapper{transition-timing-function: linear !important;}
 
 
+/* 연락처 */
+section.contact{
+    min-height: 560px;
+    padding: 190px 0 70px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+section.contact::before{
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(to bottom, #1c3175 0%, #1c3175 15%, #060b1f 100%);
+    clip-path: circle(0% at 50% 100%);
+}
+section.contact .contact-wave{
+    position: absolute; left: 0; top: -1px;
+    width: 100%; height: 150px;
+    overflow: hidden;
+    z-index: 3;
+}
+section.contact::after{
+    content: ""; position: absolute; z-index: 2;
+    left: 50%; bottom: 62%;
+    width: 56px; height: 56px; margin-left: -28px;
+    border-radius: 50%;
+    background: #1c3175;
+    box-shadow: 0 3px 8px rgba(28,49,117,.35);
+    transform-origin: 50% 100%;
+    opacity: 0;
+}
+section.contact .contact-wave svg{
+    position: absolute; left: 0; top: 0;
+    width: 200%; height: 100%;
+    animation: aboutWave 14s linear infinite;
+}
+section.contact .contact-inner{width: 90%; max-width: 900px; margin: 0 auto; z-index: 1; opacity: 0;}
+section.contact .contact-title{margin-bottom: 20px;}
+section.contact .contact-msg{font-size: 16px; line-height: 26px; opacity: .85;}
+
+section.contact .contact-mailbox{
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin-top: 44px; flex-wrap: wrap;
+}
+section.contact .contact-mail{
+    display: inline-block;
+    font-size: 32px; line-height: 1.3;
+    text-transform: none; /* body의 uppercase 해제 */
+    border-bottom: 1px solid rgba(255,255,255,.5);
+    transition: border-color .3s;
+}
+section.contact .contact-mail:hover{border-color: #fff;}
+section.contact .contact-copy{
+    height: 34px; padding: 0 18px;
+    border: 1px solid rgba(255,255,255,.6); border-radius: 17px;
+    background: transparent; color: #fff; font: inherit; font-size: 13px;
+    cursor: pointer; transition: .3s;
+}
+section.contact .contact-copy:hover{background: #fff; color: #1c3175;}
+
+section.contact .contact-links{display: flex; justify-content: center; gap: 14px; margin-top: 34px;}
+section.contact .contact-btn{
+    display: inline-block; box-sizing: border-box;
+    height: 44px; line-height: 42px; padding: 0 28px;
+    border: 1px solid #fff; border-radius: 22px;
+    color: #fff; font-size: 14px; transition: .3s;
+}
+section.contact .contact-btn:hover{background: #fff; color: #1c3175;}
+section.contact .contact-btn.primary{background: #fff; color: #1c3175; font-weight: 700;}
+section.contact .contact-btn.primary:hover{background: transparent; color: #fff;}
+
+section.contact .contact-top{
+    position: absolute; right: 40px; bottom: 40px;
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.6); background: transparent;
+    color: #fff; font: inherit; font-size: 12px; cursor: pointer; transition: .3s;
+}
+section.contact .contact-top:hover{background: #fff; color: #1c3175;}
+section.contact .contact-foot{margin-top: 70px; font-size: 12px; opacity: 0;}
+.contact.play::after{
+    animation: ballDrop 1.9s forwards, ballOut .35s 1.95s forwards;
+}
+.contact.play::before{
+    animation: bgReveal 1s 1.75s cubic-bezier(.6,0,.3,1) forwards;
+}
+.contact.play .contact-inner{animation: contactIn .8s 2.5s ease forwards;}
+.contact.play .contact-foot{animation: contactFoot .8s 2.7s ease forwards;}
+
+@keyframes ballDrop{
+    0%  {bottom: 62%; opacity: 0; transform: scale(1); animation-timing-function: linear;}
+    6%  {bottom: 62%; opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.55,.055,.675,.19);}
+    38% {bottom: 0;   opacity: 1; transform: scale(1.2,.8); animation-timing-function: cubic-bezier(.215,.61,.355,1);}
+    66% {bottom: 26%; opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.55,.055,.675,.19);}
+    92% {bottom: 0;   opacity: 1; transform: scale(1.15,.85);}
+    100%{bottom: 0;   opacity: 1; transform: scale(1);}
+}
+@keyframes ballOut{
+    0%{opacity: 1;}
+    100%{opacity: 0;}
+}
+@keyframes bgReveal{
+    0%{clip-path: circle(0% at 50% 100%);}
+    100%{clip-path: circle(150% at 50% 100%);}
+}
+@keyframes contactIn{
+    0%{opacity: 0; transform: translateY(20px);}
+    100%{opacity: 1; transform: translateY(0);}
+}
+@keyframes contactFoot{
+    0%{opacity: 0;}
+    100%{opacity: .5;}
+}
+
+/* 리액트 프로젝트 */
+section.react-works{
+    width: 100%; min-height: 1000px;
+    padding: 90px 0 60px; box-sizing: border-box;
+    background: #fff; color: #273474;
+}
+section.react-works .rw-inner{width: 90%; max-width: 1200px; margin: 0 auto;}
+section.react-works .rw-title{text-align: center;}
+section.react-works .rw-sub{text-align: center; margin: 10px 0 40px; opacity: .7; text-transform: none;}
+section.react-works .rw-grid{display: flex; align-items: stretch; gap: 40px;}
+section.react-works .rw-card{
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column;
+    padding: 24px; box-sizing: border-box;
+    border: 1px solid #e3e6f3; border-radius: 16px;
+    background: #f7f8fd; text-transform: none;    
+    box-shadow: 0 0 20px rgba(2, 48, 89, 0.4);
+    -webkit-font-smoothing: antialiased;
+    backface-visibility: hidden;
+}
+section.react-works .rw-card h3{font-size: 26px; margin-bottom: 8px;}
+section.react-works .rw-tags{display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;}
+section.react-works .rw-tags li{
+    padding: 0 10px; height: 24px; line-height: 22px; font-size: 12px;
+    border: 1px solid #273474; border-radius: 12px; box-sizing: border-box;
+}
+section.react-works .rw-desc{color: #333; margin-bottom: 8px;}
+section.react-works .rw-role{font-size: 13px; color: #666; margin-bottom: 16px;}
+section.react-works .rw-gallery{margin-bottom: 16px;}
+section.react-works .rw-main{
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    border: 0; border-radius: 10px; overflow: hidden;
+    background: #e9ecf8; cursor: zoom-in;
+}
+section.react-works .rw-main img{position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;}
+section.react-works .rw-thumbs{margin-top: 8px;}
+section.react-works .rw-thumbs-row{display: flex; gap: 8px;}                                
+section.react-works .rw-thumbs-row .rw-thumb{flex: none; width: calc((100% - 24px) / 4);}
+section.react-works .rw-thumbs.swiper{overflow: hidden;}                                     
+section.react-works .rw-thumbs .swiper-slide{height: auto;}
+section.react-works .rw-thumb{
+    display: block; width: 100%; aspect-ratio: 16 / 9;
+    border: 2px solid transparent; border-radius: 6px; overflow: hidden; box-sizing: border-box;
+    background: #e9ecf8; cursor: pointer; opacity: .6; transition: .3s;
+}
+section.react-works .rw-thumb img{position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;}
+section.react-works .rw-thumb:hover, .rw-thumb.on, .rw-thumb:focus-visible{opacity: 1; border-color: #273474;}
+section.react-works .rw-links{display: flex; gap: 10px; margin-top: auto;}
+section.react-works .rw-btn{
+    cursor: pointer;
+    border: 1px solid #273474;
+    border-radius: 8px;
+    padding: 0;
+    outline: none;
+    overflow: hidden;
+    color: #273474;
+    transition: color 0.3s 0.1s ease-out;
+    text-align: center;
+    line-height: 28px;
+    padding: 0 10px;
+    margin-top: 10px;
+    z-index: 0;
+    background: transparent;
+}
+section.react-works .rw-btn::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    content: "";
+    border-radius: 50%;
+    display: block;
+    width: 20em;
+    height: 20em;
+    line-height: 20em;
+    text-align: center;
+    transition: box-shadow 0.5s ease-out;
+    z-index: -1;
+    left: -7.5em;
+}
+section.react-works .rw-btn:hover {
+    color: #fff; font-weight: 700;
+}
+section.react-works .rw-btn:hover::before{box-shadow: inset 0 0 0 10em #273474;}
 
 @media(max-width:1450px){
     .intro .back1{animation:dd 1s forwards;}
@@ -490,19 +954,19 @@ section.intro{
     .intro .ass03{animation: ass3 3s; top: 500px; right: 200px;}
     .intro .ass04{animation: ass4 3s; top: 400px; right: 100px;}
 
-@keyframes ass3{
-    0%{top: 1000px;}
-    100%{top: 500px;}
-}
-@keyframes ass4{
-    0%{top: 1000px;}
-    100%{top: 400px;}
-}
+    @keyframes ass3{
+        0%{top: 1000px;}
+        100%{top: 500px;}
+    }
+    @keyframes ass4{
+        0%{top: 1000px;}
+        100%{top: 400px;}
+    }
 
-.item img{width: 50%;}
-.po1 .item2{top: 195px;}
-.po6 .item2{top: 250px;}
-.po7 .item2{top: 273px;}
+    .item img{width: 50%;}
+    .po1 .item2{top: 195px;}
+    .po6 .item2{top: 250px;}
+    .po7 .item2{top: 273px;}
 }
 
 @media(max-width:900px){
@@ -549,50 +1013,55 @@ section.intro{
         100%{bottom:150px;}
     }
 
+    .contact-mail{font-size: 22px;}
+    .contact-top{right: 20px; bottom: 20px;}
 
+    section.react-works{min-height: 0; padding-bottom: 140px;}
+    section.react-works .rw-grid{flex-direction: column;}
+    section.react-works .rw-card{flex: none; width: 100%;}
+}
+
+@media(max-height:800px){
+    /* body{width: 100vw;} */
+    /* .wave{max-width: 100%;} */
+    .de{width: 80%;}
+    
+    .intro .back1{animation:bb 1s forwards;}
+    .intro .back2{animation:bb 2s forwards}
+    .intro .back3{animation:bb 3s forwards;}
+    @keyframes bb{
+        0%{ bottom: -500px;}
+        100%{bottom:150px;}
     }
 
-    @media(max-height:800px){
-        /* body{width: 100vw;} */
-        /* .wave{max-width: 100%;} */
-        .de{width: 80%;}
-        
-        .intro .back1{animation:bb 1s forwards;}
-        .intro .back2{animation:bb 2s forwards}
-        .intro .back3{animation:bb 3s forwards;}
-        @keyframes bb{
-            0%{ bottom: -500px;}
-            100%{bottom:150px;}
-        }
+    .intro .ass01{animation: ass1 3s; top: 190px; left: 10px;}
+    .intro .ass02{animation: ass2 3s infinite; left: 550px;}
+    .intro .ass03{animation: ass3 3s; top: 600px; right: 500px;}
+    .intro .ass04{animation: ass4 3s; top: 300px; right: 250px;}
     
-        .intro .ass01{animation: ass1 3s; top: 190px; left: 10px;}
-        .intro .ass02{animation: ass2 3s infinite; left: 550px;}
-        .intro .ass03{animation: ass3 3s; top: 600px; right: 500px;}
-        .intro .ass04{animation: ass4 3s; top: 300px; right: 250px;}
-        
-        @keyframes ass1{
-            0%{top: 1000px;}
-            100%{top: 190px;}
-        }
-        @keyframes ass2{
-            0%{top: 100px;}
-            50%{top: 200px;}
-            100%{top: 100px;}
-        }
-        @keyframes ass3{
-            0%{top: 1000px;}
-            100%{top: 600px;}
-        }
-        @keyframes ass4{
-            0%{top: 1000px;}
-            100%{top: 300px;}
-        }
-    
-        @keyframes mous{
-            0%{top: 900px;}
-            100%{top: 930px;}
-        }
+    @keyframes ass1{
+        0%{top: 1000px;}
+        100%{top: 190px;}
     }
+    @keyframes ass2{
+        0%{top: 100px;}
+        50%{top: 200px;}
+        100%{top: 100px;}
+    }
+    @keyframes ass3{
+        0%{top: 1000px;}
+        100%{top: 600px;}
+    }
+    @keyframes ass4{
+        0%{top: 1000px;}
+        100%{top: 300px;}
+    }
+
+    @keyframes mous{
+        0%{top: 900px;}
+        100%{top: 930px;}
+    }
+}
 
 @media(max-height:600px){
      html,body{overflow-y: scroll !important;}
